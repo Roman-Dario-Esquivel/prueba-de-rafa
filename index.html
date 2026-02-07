@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen de Informática</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+
+        .question-block {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .question-block:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .question-number {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            color: #333;
+            font-size: 1.05em;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            color: #333;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .results {
+            display: none;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .score {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .percentage {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .grade {
+            font-size: 1.8em;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .option.correct::after {
+            content: "✓";
+            color: #28a745;
+            font-weight: bold;
+            margin-left: auto;
+            font-size: 1.3em;
+        }
+
+        .option.incorrect::after {
+            content: "✗";
+            color: #dc3545;
+            font-weight: bold;
+            margin-left: auto;
+            font-size: 1.3em;
+        }
+
+        .justification {
+            display: none;
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .justification.show {
+            display: block;
+        }
+
+        .justification strong {
+            color: #2196F3;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .score {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Examen de Informática</h1>
+        <p class="subtitle">50 preguntas de multiple choice - ¡Lee con atención!</p>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div id="results" class="results">
+            <h2>🎉 Resultados del Examen</h2>
+            <div class="score" id="scoreDisplay"></div>
+            <div class="percentage" id="percentageDisplay"></div>
+            <div class="grade" id="gradeDisplay"></div>
+        </div>
+
+        <form id="examForm">
+            <!-- Las preguntas se generarán aquí con JavaScript -->
+        </form>
+
+        <button type="button" id="submitBtn" class="submit-btn">Entregar Examen</button>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                question: "¿Cuál de las siguientes afirmaciones sobre datos e información es CORRECTA?",
+                options: [
+                    "Los datos y la información son exactamente lo mismo",
+                    "La información es el resultado de procesar y contextualizar datos",
+                    "Los datos tienen más valor que la información",
+                    "La información siempre contiene menos elementos que los datos"
+                ],
+                correct: 1,
+                justification: "La información se obtiene cuando los datos son procesados y contextualizados, adquiriendo significado y utilidad para quien los recibe."
+            },
+            {
+                id: 2,
+                question: "El software se caracteriza por:",
+                options: [
+                    "Deteriorarse con el uso frecuente",
+                    "Ser tangible y poder tocarse físicamente",
+                    "Fabricarse en líneas de producción como el hardware",
+                    "Ser intangible y desarrollarse, no fabricarse"
+                ],
+                correct: 3,
+                justification: "El software es intangible (no se puede tocar), no se deteriora con el uso y se desarrolla mediante programación, no se fabrica físicamente."
+            },
+            {
+                id: 3,
+                question: "¿Cuál NO es una función del Sistema Operativo?",
+                options: [
+                    "Gestión de procesos",
+                    "Compilar código fuente a lenguaje máquina",
+                    "Administración de memoria",
+                    "Gestión de archivos"
+                ],
+                correct: 1,
+                justification: "Compilar código fuente es función de un compilador (software de desarrollo), no del Sistema Operativo. El SO gestiona procesos, memoria y archivos."
+            },
+            {
+                id: 4,
+                question: "Cuando el Sistema Operativo actúa como 'máquina extendida' significa que:",
+                options: [
+                    "Hace que la computadora sea físicamente más grande",
+                    "Oculta la complejidad del hardware proporcionando una interfaz más simple",
+                    "Extiende el tiempo de vida útil de la computadora",
+                    "Permite conectar más dispositivos periféricos"
+                ],
+                correct: 1,
+                justification: "Como máquina extendida, el SO abstrae la complejidad del hardware y proporciona una interfaz más amigable y fácil de usar para usuarios y aplicaciones."
+            },
+            {
+                id: 5,
+                question: "¿Cuál de estas NO es una categoría válida de software según la clasificación estándar?",
+                options: [
+                    "Software de sistema",
+                    "Software de aplicación",
+                    "Software de desarrollo",
+                    "Software de entretenimiento"
+                ],
+                correct: 3,
+                justification: "Las tres categorías estándar son: Software de Sistema, Software de Aplicación y Software de Desarrollo. 'Software de entretenimiento' sería una subcategoría dentro de software de aplicación."
+            },
+            {
+                id: 6,
+                question: "El código ASCII estándar utiliza:",
+                options: [
+                    "8 bits para representar 256 caracteres",
+                    "7 bits para representar 128 caracteres",
+                    "16 bits para representar 65,536 caracteres",
+                    "32 bits para todos los caracteres Unicode"
+                ],
+                correct: 1,
+                justification: "ASCII estándar usa 7 bits (128 caracteres). Existe ASCII extendido de 8 bits (256 caracteres), pero el estándar original es de 7 bits."
+            },
+            {
+                id: 7,
+                question: "¿Cuál es la principal VENTAJA de UTF-8 sobre UTF-32?",
+                options: [
+                    "UTF-8 representa más caracteres",
+                    "UTF-8 es más rápido de procesar",
+                    "UTF-8 es más eficiente en espacio para textos latinos",
+                    "UTF-8 solo se usa en Windows"
+                ],
+                correct: 2,
+                justification: "UTF-8 usa longitud variable (1-4 bytes), siendo muy eficiente para caracteres latinos (1 byte), mientras UTF-32 siempre usa 4 bytes por carácter."
+            },
+            {
+                id: 8,
+                question: "La diferencia fundamental entre UNICODE y UTF-8 es:",
+                options: [
+                    "Son exactamente lo mismo",
+                    "UNICODE es el estándar que asigna números a caracteres, UTF-8 es una forma de codificar esos números",
+                    "UTF-8 tiene más caracteres que UNICODE",
+                    "UNICODE solo funciona en Linux"
+                ],
+                correct: 1,
+                justification: "UNICODE es el estándar que define códigos únicos para caracteres. UTF-8 es una de las formas de codificar esos códigos UNICODE en bytes."
+            },
+            {
+                id: 9,
+                question: "¿Cuántos bits hay en 1 Byte?",
+                options: [
+                    "4 bits",
+                    "8 bits",
+                    "16 bits",
+                    "1024 bits"
+                ],
+                correct: 1,
+                justification: "1 Byte = 8 bits. Esta es la unidad básica fundamental en las Unidades de Medida de Almacenamiento."
+            },
+            {
+                id: 10,
+                question: "Según el sistema decimal (SI), 1 Kilobyte (KB) equivale a:",
+                options: [
+                    "1024 bytes",
+                    "1000 bytes",
+                    "512 bytes",
+                    "8000 bits"
+                ],
+                correct: 1,
+                justification: "En el sistema decimal (SI), 1 KB = 1000 bytes. El sistema binario usa 1 KiB = 1024 bytes."
+            },
+            {
+                id: 11,
+                question: "¿Cuántos bytes hay en 1 Kibibyte (KiB)?",
+                options: [
+                    "1000 bytes",
+                    "1024 bytes",
+                    "1048 bytes",
+                    "8192 bits"
+                ],
+                correct: 1,
+                justification: "El Kibibyte (KiB) es la unidad del sistema binario: 1 KiB = 1024 bytes = 2^10 bytes."
+            },
+            {
+                id: 12,
+                question: "Si tengo un archivo de 2 GB (Gigabytes), ¿cuántos MB (Megabytes) son?",
+                options: [
+                    "2048 MB",
+                    "2000 MB",
+                    "1024 MB",
+                    "2,000,000 MB"
+                ],
+                correct: 1,
+                justification: "En el sistema decimal: 2 GB = 2 × 1000 MB = 2000 MB. (En binario sería 2 GiB = 2048 MiB)"
+            },
+            {
+                id: 13,
+                question: "¿Cuál es la unidad básica de información en los dispositivos digitales?",
+                options: [
+                    "Byte",
+                    "Bit",
+                    "Kilobyte",
+                    "Nibble"
+                ],
+                correct: 1,
+                justification: "El Bit (binary digit) es la unidad básica de información en dispositivos digitales, puede tener valor 0 o 1."
+            },
+            {
+                id: 14,
+                question: "¿Cuál es la unidad básica en las Unidades de Medida de Almacenamiento (UMA)?",
+                options: [
+                    "Bit",
+                    "Byte",
+                    "Kilobyte",
+                    "Word"
+                ],
+                correct: 1,
+                justification: "Aunque el bit es la unidad básica en dispositivos, el Byte (8 bits) es la unidad básica en las UMA para mediciones prácticas."
+            },
+            {
+                id: 15,
+                question: "La unidad básica de las Unidades de Medida de Transmisión de Datos es:",
+                options: [
+                    "Bytes por segundo (Bps)",
+                    "bits por segundo (bps)",
+                    "Kilobits por segundo (Kbps)",
+                    "Baudios"
+                ],
+                correct: 1,
+                justification: "La unidad básica de transmisión de datos es bits por segundo (bps), no bytes. ¡Atención con la 'b' minúscula!"
+            },
+            {
+                id: 16,
+                question: "Si tengo una velocidad de 8 Mbps (megabits por segundo), ¿cuántos MB (megabytes) puedo descargar en 1 segundo?",
+                options: [
+                    "8 MB",
+                    "1 MB",
+                    "64 MB",
+                    "0.125 MB"
+                ],
+                correct: 1,
+                justification: "8 Mbps ÷ 8 = 1 MBps (megabyte por segundo). Recordar: 1 byte = 8 bits, entonces dividimos por 8 para convertir."
+            },
+            {
+                id: 17,
+                question: "¿Cuánto tardará en descargarse un archivo de 800 MB con una conexión de 10 Mbps?",
+                options: [
+                    "80 segundos",
+                    "640 segundos",
+                    "8 segundos",
+                    "6400 segundos"
+                ],
+                correct: 1,
+                justification: "800 MB × 8 = 6400 Mb. Luego 6400 Mb ÷ 10 Mbps = 640 segundos (10.67 minutos)."
+            },
+            {
+                id: 18,
+                question: "Si descargo 5 GB en 10 minutos, ¿cuál es mi velocidad aproximada de descarga?",
+                options: [
+                    "500 Mbps",
+                    "0.5 Mbps",
+                    "66.67 Mbps",
+                    "6.67 Mbps"
+                ],
+                correct: 2,
+                justification: "5 GB = 5000 MB = 40,000 Mb. 10 minutos = 600 segundos. 40,000 Mb ÷ 600 s = 66.67 Mbps."
+            },
+            {
+                id: 19,
+                question: "¿Cuántos Kbps (kilobits por segundo) hay en 1 Mbps (megabit por segundo)?",
+                options: [
+                    "1024 Kbps",
+                    "1000 Kbps",
+                    "100 Kbps",
+                    "8000 Kbps"
+                ],
+                correct: 1,
+                justification: "En el sistema decimal usado para transmisión: 1 Mbps = 1000 Kbps (no 1024)."
+            },
+            {
+                id: 20,
+                question: "¿Cuál NO es un atributo típico de un archivo?",
+                options: [
+                    "Nombre",
+                    "Tamaño",
+                    "Velocidad de procesamiento",
+                    "Fecha de creación"
+                ],
+                correct: 2,
+                justification: "La velocidad de procesamiento no es un atributo del archivo, sino del procesador. Los atributos típicos son: nombre, tamaño, tipo, ubicación, permisos, fechas, etc."
+            },
+            {
+                id: 21,
+                question: "La ruta /home/usuario/documentos/archivo.txt es:",
+                options: [
+                    "Una ruta relativa",
+                    "Una ruta absoluta",
+                    "Una ruta inválida",
+                    "Una ruta circular"
+                ],
+                correct: 1,
+                justification: "Es una ruta absoluta porque comienza desde el directorio raíz (/) en sistemas Linux/Unix."
+            },
+            {
+                id: 22,
+                question: "En la ruta relativa ../../imagenes/foto.jpg, los '..' significan:",
+                options: [
+                    "Archivo oculto",
+                    "Directorio actual",
+                    "Directorio padre (subir un nivel)",
+                    "Error de sintaxis"
+                ],
+                correct: 2,
+                justification: "El '..' representa el directorio padre. '../../' significa subir dos niveles en la jerarquía de directorios."
+            },
+            {
+                id: 23,
+                question: "¿Cuál es la principal DESVENTAJA del sistema de directorio de un solo nivel?",
+                options: [
+                    "Es muy complejo de implementar",
+                    "No permite tener archivos con el mismo nombre",
+                    "Ocupa mucho espacio en disco",
+                    "Es muy lento"
+                ],
+                correct: 1,
+                justification: "En un sistema de un solo nivel, todos los archivos están en un único directorio, por lo que no puede haber archivos con nombres duplicados."
+            },
+            {
+                id: 24,
+                question: "La llamada al sistema mkdir() se utiliza para:",
+                options: [
+                    "Crear un archivo",
+                    "Crear un directorio",
+                    "Leer un directorio",
+                    "Eliminar un directorio"
+                ],
+                correct: 1,
+                justification: "mkdir() (make directory) es la llamada al sistema para crear un nuevo directorio."
+            },
+            {
+                id: 25,
+                question: "En la asignación contigua de archivos, la principal DESVENTAJA es:",
+                options: [
+                    "Bajo rendimiento de lectura",
+                    "Fragmentación externa",
+                    "No se pueden crear archivos grandes",
+                    "Consume mucha memoria RAM"
+                ],
+                correct: 1,
+                justification: "La asignación contigua produce fragmentación externa: quedan espacios libres entre archivos que no se pueden usar eficientemente."
+            },
+            {
+                id: 26,
+                question: "En la asignación por lista enlazada:",
+                options: [
+                    "Los archivos no pueden crecer de tamaño",
+                    "Se desperdicia espacio en punteros dentro de cada bloque",
+                    "Es imposible acceder al final del archivo",
+                    "Solo funciona en discos SSD"
+                ],
+                correct: 1,
+                justification: "En la lista enlazada, cada bloque contiene un puntero al siguiente, lo que reduce el espacio disponible para datos en cada bloque."
+            },
+            {
+                id: 27,
+                question: "El sistema FAT (File Allocation Table) utiliza:",
+                options: [
+                    "Asignación contigua",
+                    "Asignación por lista enlazada en cada bloque",
+                    "Una tabla en memoria con punteros a bloques",
+                    "Asignación aleatoria"
+                ],
+                correct: 2,
+                justification: "FAT mantiene una tabla en memoria separada que contiene los punteros de enlace, mejorando el acceso respecto a la lista enlazada simple."
+            },
+            {
+                id: 28,
+                question: "¿Cuál es una VENTAJA de la asignación contigua?",
+                options: [
+                    "No hay fragmentación",
+                    "Los archivos pueden crecer fácilmente",
+                    "Excelente rendimiento de lectura secuencial",
+                    "Uso eficiente de espacio"
+                ],
+                correct: 2,
+                justification: "La asignación contigua permite lectura muy rápida porque los bloques están consecutivos en el disco, ideal para acceso secuencial."
+            },
+            {
+                id: 29,
+                question: "¿Cuántas particiones primarias como MÁXIMO se pueden crear en MBR?",
+                options: [
+                    "2",
+                    "4",
+                    "8",
+                    "128"
+                ],
+                correct: 1,
+                justification: "El esquema MBR (Master Boot Record) permite un máximo de 4 particiones primarias debido al tamaño limitado de su tabla de particiones (64 bytes)."
+            },
+            {
+                id: 30,
+                question: "¿Cuál es el límite de tamaño de disco en MBR?",
+                options: [
+                    "1 TB",
+                    "2 TB",
+                    "4 TB",
+                    "No tiene límite"
+                ],
+                correct: 1,
+                justification: "MBR usa direccionamiento de 32 bits con sectores de 512 bytes, limitando el tamaño máximo del disco a 2 TB (2^32 × 512 bytes)."
+            },
+            {
+                id: 31,
+                question: "GPT (GUID Partition Table) puede crear hasta:",
+                options: [
+                    "4 particiones",
+                    "16 particiones",
+                    "128 particiones",
+                    "Particiones ilimitadas"
+                ],
+                correct: 2,
+                justification: "GPT permite hasta 128 particiones por defecto (aunque técnicamente podría expandirse), superando ampliamente las 4 de MBR."
+            },
+            {
+                id: 32,
+                question: "¿Cuál afirmación es FALSA sobre GPT?",
+                options: [
+                    "Soporta discos mayores a 2 TB",
+                    "Tiene redundancia de tabla de particiones",
+                    "Funciona con BIOS tradicional sin problemas",
+                    "Usa verificación CRC para integridad"
+                ],
+                correct: 2,
+                justification: "GPT requiere UEFI (Unified Extensible Firmware Interface) y no funciona nativamente con BIOS tradicional sin modo de compatibilidad."
+            },
+            {
+                id: 33,
+                question: "Una partición lógica se crea:",
+                options: [
+                    "Directamente en el disco",
+                    "Dentro de una partición primaria",
+                    "Dentro de una partición extendida",
+                    "Solo en discos GPT"
+                ],
+                correct: 2,
+                justification: "En MBR, las particiones lógicas solo pueden crearse dentro de una partición extendida, que actúa como contenedor."
+            },
+            {
+                id: 34,
+                question: "¿Cuál es el tamaño máximo de archivo en FAT32?",
+                options: [
+                    "2 GB",
+                    "4 GB",
+                    "16 GB",
+                    "Sin límite"
+                ],
+                correct: 1,
+                justification: "FAT32 tiene un límite de 4 GB por archivo (2^32 bytes - 1), una limitación importante para archivos multimedia modernos."
+            },
+            {
+                id: 35,
+                question: "La característica de 'journaling' en sistemas de archivos significa:",
+                options: [
+                    "Guardar un diario de errores del usuario",
+                    "Registro de transacciones para recuperación ante fallos",
+                    "Comprimir automáticamente los archivos",
+                    "Cifrar los datos automáticamente"
+                ],
+                correct: 1,
+                justification: "Journaling mantiene un registro (journal) de cambios antes de escribirlos, permitiendo recuperación del sistema de archivos tras fallos o apagados inesperados."
+            },
+            {
+                id: 36,
+                question: "¿Cuál sistema de archivos NO es de Windows?",
+                options: [
+                    "FAT32",
+                    "NTFS",
+                    "ext4",
+                    "exFAT"
+                ],
+                correct: 2,
+                justification: "ext4 (Fourth Extended Filesystem) es un sistema de archivos de Linux. FAT32, NTFS y exFAT son de Windows."
+            },
+            {
+                id: 37,
+                question: "¿Qué sistema de archivos de Linux es más moderno?",
+                options: [
+                    "ext2",
+                    "ext3",
+                    "ext4",
+                    "FAT32"
+                ],
+                correct: 2,
+                justification: "ext4 es la versión más moderna de la familia Extended Filesystem, con mejoras en rendimiento, tamaño máximo de archivos y características avanzadas."
+            },
+            {
+                id: 38,
+                question: "APFS (Apple File System) está optimizado principalmente para:",
+                options: [
+                    "Discos duros mecánicos (HDD)",
+                    "Unidades SSD",
+                    "Disquetes",
+                    "Cintas magnéticas"
+                ],
+                correct: 1,
+                justification: "APFS fue diseñado específicamente para almacenamiento flash/SSD, aprovechando sus características de acceso aleatorio rápido."
+            },
+            {
+                id: 39,
+                question: "¿Cuál característica NO tiene NTFS?",
+                options: [
+                    "Permisos avanzados de seguridad",
+                    "Journaling",
+                    "Compresión de archivos",
+                    "Límite de 4 GB por archivo"
+                ],
+                correct: 3,
+                justification: "NTFS NO tiene límite de 4 GB por archivo (eso es FAT32). NTFS soporta archivos muy grandes y tiene todas las otras características mencionadas."
+            },
+            {
+                id: 40,
+                question: "La función de 'snapshots' en APFS permite:",
+                options: [
+                    "Tomar fotografías con la cámara",
+                    "Crear instantáneas del estado del sistema de archivos",
+                    "Comprimir archivos automáticamente",
+                    "Acelerar la velocidad de lectura"
+                ],
+                correct: 1,
+                justification: "Los snapshots son copias instantáneas del estado del sistema de archivos en un momento específico, útiles para backups y recuperación."
+            },
+            {
+                id: 41,
+                question: "Si convierto 1 GiB (Gibibyte) a bytes usando el sistema binario, obtengo:",
+                options: [
+                    "1,000,000,000 bytes",
+                    "1,073,741,824 bytes",
+                    "1,024,000,000 bytes",
+                    "8,589,934,592 bits únicamente"
+                ],
+                correct: 1,
+                justification: "1 GiB = 1024 MiB = 1024 × 1024 KiB = 1024 × 1024 × 1024 bytes = 1,073,741,824 bytes (2^30)"
+            },
+            {
+                id: 42,
+                question: "Para descargar un archivo de 1 GB a 8 Mbps necesito aproximadamente:",
+                options: [
+                    "125 segundos",
+                    "1000 segundos",
+                    "16.67 minutos",
+                    "8 minutos"
+                ],
+                correct: 2,
+                justification: "1 GB = 1000 MB = 8000 Mb. 8000 Mb ÷ 8 Mbps = 1000 segundos = 16.67 minutos."
+            },
+            {
+                id: 43,
+                question: "¿Cuál afirmación es VERDADERA?",
+                options: [
+                    "1 MB = 8 Mb (megabits)",
+                    "1 Mb = 8 MB",
+                    "1 KB = 1 Kb",
+                    "1 byte = 1 bit"
+                ],
+                correct: 0,
+                justification: "1 Byte (B mayúscula) = 8 bits (b minúscula). Por lo tanto: 1 MB (megabyte) = 8 Mb (megabits)."
+            },
+            {
+                id: 44,
+                question: "En Python, para calcular el tiempo de descarga de un archivo de 500 MB a 20 Mbps, primero debo:",
+                options: [
+                    "Convertir MB a Mb multiplicando por 8",
+                    "Convertir Mbps a MBps dividiendo por 8",
+                    "Convertir MB a KB",
+                    "No necesito convertir nada"
+                ],
+                correct: 0,
+                justification: "Para que las unidades coincidan (Mb/Mbps), debemos convertir MB a Mb multiplicando por 8. Luego: tiempo = (500 × 8) Mb / 20 Mbps = 200 segundos."
+            },
+            {
+                id: 45,
+                question: "¿Cuál NO es una estructura conocida de Sistema Operativo?",
+                options: [
+                    "Monolítica",
+                    "Microkernel",
+                    "Por capas",
+                    "Circular enlazada"
+                ],
+                correct: 3,
+                justification: "Las estructuras de SO conocidas son: Monolítica, Por capas, Microkernel, Modular y Máquinas Virtuales. 'Circular enlazada' es una estructura de datos, no de SO."
+            },
+            {
+                id: 46,
+                question: "Si un disco tiene esquema MBR y quiero instalar 5 sistemas operativos diferentes, ¿qué debo hacer?",
+                options: [
+                    "Es imposible, MBR solo permite 4 particiones primarias",
+                    "Crear 4 primarias y usar particiones lógicas dentro de una extendida",
+                    "Convertir a GPT",
+                    "Las opciones b y c son válidas"
+                ],
+                correct: 3,
+                justification: "Puedes: (b) usar 3 primarias + 1 extendida con lógicas, o (c) convertir a GPT que soporta 128 particiones. Ambas opciones son válidas."
+            },
+            {
+                id: 47,
+                question: "UTF-16 usa:",
+                options: [
+                    "Siempre 16 bits por carácter",
+                    "Longitud variable de 2 o 4 bytes",
+                    "8 bits por carácter",
+                    "32 bits por carácter"
+                ],
+                correct: 1,
+                justification: "UTF-16 usa longitud variable: 2 bytes para caracteres BMP (Basic Multilingual Plane) y 4 bytes para caracteres suplementarios."
+            },
+            {
+                id: 48,
+                question: "La principal diferencia entre ext3 y ext4 es:",
+                options: [
+                    "ext3 no tiene journaling",
+                    "ext4 tiene mejor rendimiento y soporta archivos más grandes",
+                    "ext3 solo funciona en Windows",
+                    "No hay diferencias significativas"
+                ],
+                correct: 1,
+                justification: "ext4 mejora ext3 con: mayor rendimiento, archivos hasta 16 TB, volúmenes hasta 1 EB, asignación retardada y desfragmentación en línea."
+            },
+            {
+                id: 49,
+                question: "¿Cuál operación NO es típica de archivos?",
+                options: [
+                    "seek() - reposicionar puntero",
+                    "fork() - crear proceso hijo",
+                    "read() - leer contenido",
+                    "truncate() - reducir tamaño"
+                ],
+                correct: 1,
+                justification: "fork() es una llamada al sistema para crear procesos, no para manipular archivos. Las operaciones de archivos son: create, open, read, write, seek, close, delete, truncate."
+            },
+            {
+                id: 50,
+                question: "Si mi conexión es de 100 Mbps, ¿cuál es la velocidad máxima teórica de descarga en MB/s?",
+                options: [
+                    "100 MB/s",
+                    "12.5 MB/s",
+                    "800 MB/s",
+                    "1.25 MB/s"
+                ],
+                correct: 1,
+                justification: "Para convertir de Mbps a MB/s dividimos por 8: 100 Mbps ÷ 8 = 12.5 MB/s (megabytes por segundo)."
+            }
+        ];
+
+        const form = document.getElementById('examForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const resultsDiv = document.getElementById('results');
+        const progressBar = document.getElementById('progressBar');
+        let userAnswers = {};
+
+        // Generar preguntas dinámicamente
+        questions.forEach((q, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question-block';
+            questionDiv.innerHTML = `
+                <div class="question-number">Pregunta ${q.id} de ${questions.length}</div>
+                <div class="question-text">${q.question}</div>
+                <div class="options">
+                    ${q.options.map((option, i) => `
+                        <div class="option" data-question="${q.id}" data-option="${i}">
+                            <input type="radio" id="q${q.id}_o${i}" name="q${q.id}" value="${i}">
+                            <label for="q${q.id}_o${i}">${option}</label>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="justification" id="just${q.id}">
+                    <strong>📖 Justificación:</strong>
+                    ${q.justification}
+                </div>
+            `;
+            form.appendChild(questionDiv);
+        });
+
+        // Manejar selección de opciones
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const questionId = e.target.name.replace('q', '');
+                userAnswers[questionId] = parseInt(e.target.value);
+                updateProgress();
+            });
+        });
+
+        // Actualizar barra de progreso
+        function updateProgress() {
+            const answered = Object.keys(userAnswers).length;
+            const percentage = (answered / questions.length) * 100;
+            progressBar.style.width = percentage + '%';
+        }
+
+        // Enviar examen
+        submitBtn.addEventListener('click', () => {
+            if (Object.keys(userAnswers).length < questions.length) {
+                alert('⚠️ Por favor responde todas las preguntas antes de entregar el examen.');
+                return;
+            }
+
+            if (!confirm('¿Estás seguro de que quieres entregar el examen? No podrás modificar tus respuestas.')) {
+                return;
+            }
+
+            let correctCount = 0;
+
+            questions.forEach(q => {
+                const userAnswer = userAnswers[q.id.toString()];
+                const isCorrect = userAnswer === q.correct;
+                
+                if (isCorrect) correctCount++;
+
+                // Marcar opciones
+                const options = document.querySelectorAll(`[data-question="${q.id}"]`);
+                options.forEach((option, index) => {
+                    const radio = option.querySelector('input');
+                    radio.disabled = true;
+
+                    if (index === q.correct) {
+                        option.classList.add('correct');
+                    } else if (index === userAnswer && !isCorrect) {
+                        option.classList.add('incorrect');
+                    }
+                });
+
+                // Mostrar justificación
+                document.getElementById(`just${q.id}`).classList.add('show');
+            });
+
+            // Calcular resultados
+            const percentage = (correctCount / questions.length) * 100;
+            let grade = '';
+            
+            if (percentage >= 90) grade = 'Excelente 🏆';
+            else if (percentage >= 76) grade = 'Muy Bien 🌟';
+            else if (percentage >= 60) grade = 'Bien 👍';
+            else if (percentage >= 50) grade = 'Aprobado ✓';
+            else grade = 'Necesitas repasar 📚';
+
+            // Mostrar resultados
+            document.getElementById('scoreDisplay').textContent = `${correctCount} / ${questions.length}`;
+            document.getElementById('percentageDisplay').textContent = `${percentage.toFixed(1)}%`;
+            document.getElementById('gradeDisplay').textContent = grade;
+            resultsDiv.classList.add('show');
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = '✓ Examen Entregado';
+
+            // Scroll al resultado
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    </script>
+</body>
+</html>
